@@ -13,7 +13,7 @@ public class MoMoWallet {
     if (phoneNumber == null || !phoneNumber.matches("0\\d{9}")){
         throw new IllegalArgumentException("Invalid phone number. Enter a correct phone number");
     }
-    // this.phoneNumber = phoneNumber;
+    this.phoneNumber = phoneNumber;
     if (pin == null || !pin.matches("\\d{4}")){
         throw new IllegalArgumentException("Use a valid 4-digit pin");
     }
@@ -21,8 +21,31 @@ public class MoMoWallet {
     if (balance < 0) {
         throw new IllegalArgumentException("Balance cannot be negative");
     }
-    this.balance = balance;
-    this.withdrawnToday = withdrawnToday;
-    this.transactionCount = transactionCount;
+    this.balance = 0.0;
+    this.withdrawnToday = 0.0;
+    this.transactionCount = 0;
 }
+
+    public boolean deposit (double amount){
+        if (amount <= 0){
+            throw new IllegalArgumentException("Invalid amount");
+        }
+        this.balance += amount;
+        this.transactionCount++;
+        return true;
+    }
+
+    public boolean withdraw(double amount, String pin){
+        if (pin == null || !pin.equals(this.pin)){
+            throw new IllegalArgumentException("Invalid pin");
+        }
+        if (amount <= 0){
+            throw new IllegalArgumentException("Invalid amount");
+        }
+        if (amount > this.balance){
+            throw new IllegalArgumentException("Insufficient funds");
+        }
+        this.balance -= amount;
+        return true;
+    }
 }
