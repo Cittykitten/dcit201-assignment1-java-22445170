@@ -48,4 +48,75 @@ public class MoMoWallet {
         this.balance -= amount;
         return true;
     }
+
+    public boolean transfer(double amount, String pin, MoMoWallet recipient){
+        if (pin == null || !pin.equals(this.pin)){
+            throw new IllegalArgumentException("Invalid pin");
+        }
+        if (amount <= 0){
+            throw new IllegalArgumentException("Invalid amount");
+        }
+        if (amount > this.balance){
+            throw new IllegalArgumentException("Insufficient funds");
+        }
+        this.balance -= amount;
+        recipient.deposit(amount);
+        return true;
+    }
+
+    public boolean transfer(MoMoWallet to, double amount, String pin){
+        if (pin == null || !pin.equals(this.pin)){
+            throw new IllegalArgumentException("Invalid pin");
+        }
+        if (amount <= 0){
+            throw new IllegalArgumentException("Invalid amount");
+        }
+        if (amount > this.balance){
+            throw new IllegalArgumentException("Insufficient funds");
+        }
+        this.balance -= amount;
+        to.deposit(amount);
+        return true;
+    }
+
+    public boolean changePin(String oldPin, String newPin){
+        if (oldPin == null || !oldPin.equals(this.pin)){
+            throw new IllegalArgumentException("Invalid old pin");
+        }
+        if (newPin == null || !newPin.matches("\\d{4}")){
+            throw new IllegalArgumentException("Use a valid 4-digit pin");
+        }
+        this.pin = newPin;
+        return true;
+    }
+}
+
+String getOwnerName() {
+    return ownerName;
+}
+
+String getPhoneNumber() {
+    return phoneNumber;
+}
+
+String getBalance() {
+    return String.format("%.2f", balance);
+}
+
+String getTransactionCount() {
+    return String.valueOf(transactionCount);
+}
+
+String getMaskedPhone() {
+    return phoneNumber.replaceAll("\\d(?=\\d{4})", "*");
+}
+
+@Override
+public String toString() {
+    return "MoMoWallet{" +
+            "ownerName='" + ownerName + '\'' +
+            ", phoneNumber='" + getMaskedPhone() + '\'' +
+            ", balance=" + String.format("%.2f", balance) +
+            ", transactionCount=" + transactionCount +
+            '}';
 }
