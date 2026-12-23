@@ -12,5 +12,20 @@ public class Employee {
         this.StaffId = StaffId;
         this.MonthlySalary = MonthlySalary;
     }
-}
 
+    public String getName(){
+        return name;
+    }
+
+    public int getStaffId(){
+        return StaffId;
+    }
+
+    public double calculatePay(){
+        return MonthlySalary;
+    }
+
+    public String getRole(){
+        return "Salaried";
+    }
+}
