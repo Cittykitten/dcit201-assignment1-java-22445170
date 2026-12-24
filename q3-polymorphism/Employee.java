@@ -4,13 +4,13 @@
 
 public class Employee {
     private String name;
-    private int StaffId;
-    private double MonthlySalary;
+    private int staffId;
+    private double monthlySalary;
 
-    public Employee(String name, int StaffId, double MonthlySalary) {
+    public Employee(String name, int staffId, double monthlySalary) {
         this.name = name;
-        this.StaffId = StaffId;
-        this.MonthlySalary = MonthlySalary;
+        this.staffId = staffId;
+        this.monthlySalary = monthlySalary;
     }
 
     public String getName(){
@@ -18,14 +18,23 @@ public class Employee {
     }
 
     public int getStaffId(){
-        return StaffId;
+        return staffId;
     }
 
     public double calculatePay(){
-        return MonthlySalary;
+        return monthlySalary;
     }
 
     public String getRole(){
         return "Salaried";
+    }
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "name='" + name + '\'' +
+                ", staffId=" + staffId +
+                ", monthlySalary=" + monthlySalary +
+                '}';
     }
 }
