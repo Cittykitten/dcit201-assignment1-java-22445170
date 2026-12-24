@@ -2,8 +2,6 @@
 // Student ID: 22445170 
 // Question 3: Polymorphism
 
-// Name: Emmanuella Esinam Tegah | Student ID: 22445170 | Question 3: Polymorphism
-
 public class Intern extends Employee {
     public static final double STIPEND = 1200.0;
 
