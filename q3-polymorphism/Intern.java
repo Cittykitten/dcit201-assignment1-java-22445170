@@ -2,29 +2,17 @@
 // Student ID: 22445170 
 // Question 3: Polymorphism
 
-public class Intern extends Employee{
-    private double hourlyRate;
-    private double hoursWorked;
+// Name: Emmanuella Esinam Tegah | Student ID: 22445170 | Question 3: Polymorphism
 
-    public Intern(String name, String staffId, double hourlyRate, double hoursWorked) {
-        super(name, staffId, 1200.0);
-        if (hourlyRate < 0 || hoursWorked < 0){
-            throw new IllegalArgumentException("Hourly rate and hours worked cannot be negative");
-        }
-        this.hourlyRate = hourlyRate;
-        this.hoursWorked = hoursWorked;
-    }
+public class Intern extends Employee {
+    public static final double STIPEND = 1200.0;
 
-    public double getHourlyRate() {
-        return hourlyRate;
-    }
-
-    public double getHoursWorked() {
-        return hoursWorked;
+    public Intern(String name, String staffId) {
+        super(name, staffId, STIPEND);
     }
 
     @Override
-    public String getRole(){
+    public String getRole() {
         return "Intern";
     }
 }
