@@ -1,6 +1,6 @@
 // Name: Emmanuella Esinam Tegah
 // Student ID: 22445170 
-// Question 3: Polymorphism
+// Question 4: Abstraction
 
 public abstract class Notification {
     private final String recipient;
