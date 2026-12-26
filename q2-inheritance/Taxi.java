@@ -1,3 +1,7 @@
+// Name: Emmanuella Esinam Tegah
+// Student ID: 22445170 
+// Question 2: Inheritance
+
 public class Taxi extends Vehicle {
     private final boolean airConditioned;
 
@@ -18,6 +22,7 @@ public class Taxi extends Vehicle {
 
     @Override
     public String getDetails() {
-        return super.getDetails() + " | A/C: " + (airConditioned ? "Yes" : "No");
+        String acStatus = airConditioned ? "Yes" : "No";
+        return super.getDetails() + " | A/C: " + acStatus;
     }
 }
