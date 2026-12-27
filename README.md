@@ -6,7 +6,6 @@
 
 ## Folder Structure
 
-<!-- ```text -->
 **dcit201-assignment1-java-22445170/**  
 .gitignore  
 LICENSE   
@@ -101,4 +100,5 @@ Total valid notification cost: GHS 0.20
 [SMS] Scheduled for 2026-12-28 08:00 to 0559876543  
 [Email] Scheduled for 2026-12-28 08:00 to student@ug.edu.gh  
 
+```text
 I used an AI assistant during this assignment to help debug Git and VS Code issues, review OOP design choices and format this README. I reviewed and tested the code myself so I can try explaining how each class works.
