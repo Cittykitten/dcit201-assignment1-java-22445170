@@ -1,26 +1,46 @@
-// Name: Emmanuella Esinam Tegah 
-// Student ID: 22445170 
+// Name: Emmanuella Esinam Tegah
+// Student ID: 22445170
 // Question 4: Abstraction
 
+import java.util.ArrayList;
+import java.util.List;
 
-public class PushNotification extends Notification {
-    public PushNotification(String recipient, String message) {
-        super(recipient, message);
+public class NotificationService {
+
+    private final List<Notification> notifications = new ArrayList<>();
+
+    public void add(Notification notification) {
+        if (notification != null) {
+            notifications.add(notification);
+        }
     }
 
-    @Override
-    public String getChannel() {
-        return "Push";
+    public double sendAll() {
+        double totalCost = 0.0;
+
+        for (Notification notification : notifications) {
+            if (!notification.isValidRecipient()) {
+                System.out.println("[" + notification.getChannel() + "] FAILED to send to '"
+                        + notification.getRecipient() + "': invalid recipient.");
+                continue;
+            }
+
+            notification.send();
+            totalCost += notification.getCost();
+        }
+
+        return totalCost;
     }
 
-    @Override
-    public boolean isValidRecipient() {
-        String r = getRecipient();
-        return r != null && r.startsWith("tok_") && r.length() >= 12;
-    }
+    public void scheduleAll(String dateTime) {
+        for (Notification notification : notifications) {
+            if (!notification.isValidRecipient()) {
+                continue;
+            }
 
-    @Override
-    public double getCost() {
-        return 0.0;
+            if (notification instanceof Schedulable schedulable) {
+                schedulable.schedule(dateTime);
+            }
+        }
     }
 }
