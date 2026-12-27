@@ -1,3 +1,7 @@
+// Name: Emmanuella Esinam Tegah
+// Student ID: 22445170
+// Question 1: Encapsulation
+
 public class MoMoWallet {
     public static final double DAILY_LIMIT = 5000.0;
 
@@ -7,6 +11,10 @@ public class MoMoWallet {
     private double balance;
     private double withdrawnToday;
     private int transactionCount;
+
+    public MoMoWallet(String ownerName, String phoneNumber, String pin) {
+        this(ownerName, phoneNumber, pin, 0.0, 0.0, 0);
+    }
 
     public MoMoWallet(String ownerName, String phoneNumber, String pin,
                       double balance, double withdrawnToday, int transactionCount) {
