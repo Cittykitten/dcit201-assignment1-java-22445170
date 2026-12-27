@@ -24,18 +24,22 @@ q4-abstraction/
 - **If `balance` were `public`:** External code could set negative balances, zero out or inflate funds arbitrarily, skip PIN checks, and desynchronize `withdrawnToday` and `transactionCount` from actual wallet activity.
 
 
-### WalletTest.php
-Deposited GHS 2000.00 into Ama's wallet.  
-Invalid deposit rejected.  
-`Wrong PIN` withdrawal rejected.  
-Withdrew GHS 500.00 from Ama's wallet.  
-Transferred GHS 400.00 from Ama to Kojo.  
-Withdrawal exceeding balance rejected.  
-Daily limit withdrawal rejected.  
-PIN updated successfully.  
-Invalid phone number caught: Phone number must be 10 digits starting with 0  
-Ama Mensah `(024****567)`: GHS 1100.00  
-Kojo Mensah `(020****111)`: GHS 400.00
+### WalletTest.java
+
+Valid deposit (6000.00): true  
+Invalid deposit (-50.00): false  
+Wrong PIN withdrawal (200.00): false  
+Valid withdrawal (2500.00): true  
+Transfer Ama -> Kojo (1500.00): true  
+Over-balance withdrawal (5000.00):   false  
+Over daily-limit withdrawal (1500.00): false  
+PIN change (1234 -> 5678): true  
+Withdraw with new PIN (100.00): true  
+Caught invalid phone number: <your MoMoWallet exception message>  
+
+--- Final Wallets ---  
+Ama Mensah `(024****567):` GHS 1900.00  
+Kojo Mensah `(020****111):` GHS 1500.00
 
 ## Question 2 - Inheritance
 ### VehicleTest.java
@@ -101,4 +105,4 @@ Total valid notification cost: GHS 0.20
 [Email] Scheduled for 2026-12-28 08:00 to student@ug.edu.gh  
 
 ```text
-I used an AI assistant during this assignment to help debug Git and VS Code issues, review OOP design choices and format this README. I reviewed and tested the code myself so I can try explaining how each class works.
+I used an AI assistant during this assignment to help debug Git and VS Code issues, and learn how to format this README. I reviewed and tested the code myself so I can try explaining how each class works.
