@@ -40,6 +40,12 @@ Kojo Mensah `(020****111)`: GHS 400.00
 
 ## Question 2 - Inheritance
 ### VehicleTest.java
+
+Taxi.java:` error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+
+  overridden method is final`
+
 `Reg:` GT-1024-24 | `Capacity:`15 | `Route:` Circle - Legon | `Fare (20 km)`: GHS 19.00  
 `Reg:` GW-5512-23 | `Capacity:` 4 | `A/C:` Yes | `Fare (20 km):` GHS 48.00  
 `Reg:` GR-8821-24 | `Capacity:` 49 | `Company:` STC | `Fare (20 km):` GHS 55.00  
@@ -48,6 +54,10 @@ Caught invalid input: Distance cannot be negative
 
 ## Question 3 - Polymorphism
 ### PayrollTest.java
+ `Compile-time (overloading): Payroll.calculateBonus has one- and two-argument versions, so Java picks the right one at compile time.`
+
+`Run-time (overriding): calculatePay(), getRole(), and toString() run the subclass's version at runtime, so an Employee[] loop still prints each person's real role.`
+
 [STF-001] Ama Mensah | Role: Salaried | Pay: GHS 4500.00
   ->   
   Ama Mensah is on a fixed amount (GHS 4500.00).    
@@ -69,6 +79,11 @@ Bonus (15%) for Ama Mensah: GHS 675.00
 
 ## Question 4 - Abstraction
 ### NotificationTest.java
+
+NotificationTest.java:...: `error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0244000000", "Test");`
+                         
+
 === Sending Notifications ===
 [SMS] Sent to 0244123456 | Msg: "Exam timetable is out." | Cost: GHS 0.05    
 
@@ -85,3 +100,5 @@ Total valid notification cost: GHS 0.20
 [SMS] Scheduled for 2026-12-28 08:00 to 0244123456  
 [SMS] Scheduled for 2026-12-28 08:00 to 0559876543  
 [Email] Scheduled for 2026-12-28 08:00 to student@ug.edu.gh  
+
+I used an AI assistant during this assignment to help debug Git and VS Code issues, review OOP design choices and format this README. I reviewed and tested the code myself so I can try explaining how each class works.
